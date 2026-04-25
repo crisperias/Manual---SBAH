@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual SBAH - São Bernardo Apart Hospital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #FFFFFF; color: #1F2937; line-height: 1.6; }
+        .container { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background-color: #FFFFFF; border-right: 1px solid #D1D5DB; padding: 24px; overflow-y: auto; position: fixed; height: 100vh; left: 0; top: 0; }
+        .sidebar-header { margin-bottom: 24px; }
+        .sidebar-header h1 { font-size: 24px; font-weight: bold; color: #003D82; margin-bottom: 4px; }
+        .sidebar-header p { font-size: 12px; color: #6B7280; }
+        .nav-menu { list-style: none; }
+        .nav-menu li { margin-bottom: 8px; }
+        .nav-menu a { display: block; padding: 12px 16px; color: #1F2937; text-decoration: none; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 14px; }
+        .nav-menu a:hover { background-color: #F3F4F6; }
+        .nav-menu a.active { background-color: #E0F2FE; color: #003D82; font-weight: 600; }
+        .sidebar-footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #D1D5DB; font-size: 12px; color: #6B7280; }
+        .main-content { margin-left: 280px; flex: 1; display: flex; flex-direction: column; }
+        .header { background-color: #FFFFFF; border-bottom: 1px solid #D1D5DB; padding: 16px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .header-right { text-align: right; }
+        .header-right p:first-child { font-weight: 600; color: #003D82; font-size: 14px; }
+        .header-right p:last-child { font-size: 12px; color: #6B7280; }
+        .content { flex: 1; padding: 32px; overflow-y: auto; }
+        .page { display: none; }
+        .page.active { display: block; }
+        h1 { font-size: 32px; font-weight: bold; color: #003D82; margin-bottom: 8px; }
+        .subtitle { font-size: 18px; color: #6B7280; margin-bottom: 32px; }
+        h2 { font-size: 24px; font-weight: 600; color: #1F2937; margin-top: 32px; margin-bottom: 16px; }
+        .card { background-color: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; padding: 20px; margin-bottom: 16px; transition: box-shadow 0.3s; }
+        .card:hover { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card h3 { color: #003D82; margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+        .card p { color: #6B7280; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .alert { background-color: #E0F2FE; border-left: 4px solid #003D82; padding: 16px; border-radius: 4px; margin-bottom: 24px; color: #003D82; font-size: 14px; }
+        .tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid #D1D5DB; }
+        .tab-button { padding: 12px 20px; background: none; border: none; cursor: pointer; color: #6B7280; font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s; }
+        .tab-button.active { color: #003D82; border-bottom-color: #003D82; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .list-item { padding: 12px 0; border-bottom: 1px solid #F3F4F6; }
+        .list-item:last-child { border-bottom: none; }
+        a { color: #003D82; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .button { display: inline-block; padding: 10px 20px; background-color: #003D82; color: white; border-radius: 6px; text-decoration: none; font-weight: 500; transition: opacity 0.3s; }
+        .button:hover { opacity: 0.9; }
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #D1D5DB; }
+            .main-content { margin-left: 0; }
+            .content { padding: 16px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>SBAH</h1>
+                <p>Manual de Marcação</p>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showPage('home')" class="nav-link active">Página Inicial</a></li>
+                    <li><a href="#" onclick="showPage('consultas')" class="nav-link">Consultas</a></li>
+                    <li><a href="#" onclick="showPage('exames')" class="nav-link">Info Gerais de Exames</a></li>
+                    <li><a href="#" onclick="showPage('convenios')" class="nav-link">Convênio e Senhas</a></li>
+                    <li><a href="#" onclick="showPage('telefones')" class="nav-link">Telefones/Ramais</a></li>
+                    <li><a href="#" onclick="showPage('outras')" class="nav-link">Outras Informações</a></li>
+                    <li><a href="#" onclick="showPage('rotina')" class="nav-link">Minha Rotina</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p><strong>Contato</strong></p>
+                <p>(27) 2102-2222</p>
+            </div>
+        </aside>
+        <div class="main-content">
+            <header class="header">
+                <div class="header-content">
+                    <div></div>
+                    <div class="header-right">
+                        <p>São Bernardo Apart Hospital</p>
+                        <p>Colatina - ES</p>
+                    </div>
+                </div>
+            </header>
+            <main class="content">
+                <div id="home" class="page active">
+                    <h1>Manual de Marcação</h1>
+                    <p class="subtitle">Criado com a finalidade de facilitar nosso atendimento e o acesso às informações ao setor num só lugar.</p>
+                    <h2>Atalhos Rápidos</h2>
+                    <div class="grid">
+                        <a href="https://docs.google.com/document/d/1I3E501c7mLCjf8Uk_FGTH5GQv6iSXxTjFhca-KDdbsc/edit?usp=sharing" target="_blank" class="card">
+                            <h3>📄 Tabela de Códigos</h3>
+                            <p>Códigos para exames de imagem</p>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1zOJnVIuvVVyvBXIv2EI5E097ATzUJsxH/view?usp=sharing" target="_blank" class="card">
+                            <h3>💰 Valores Particular</h3>
+                            <p>Tabela de valores sem sedação</p>
+                        </a>
+                        <a href="https://docs.google.com/spreadsheets/d/1a4RWKqT3lXWHA_1XrSShRxNA1EeZKrfoz3Zbvnm8TEo/edit?usp=sharing" target="_blank" class="card">
+                            <h3>💊 Valores com Sedação</h3>
+                            <p>Tabela de valores com sedação</p>
+                        </a>
+                    </div>
+                </div>
+                <div id="consultas" class="page">
+                    <h1>Consultas Apart/Centro</h1>
+                    <p class="subtitle">Informações sobre agendamento e controle de consultas</p>
+                    <div class="card">
+                        <h3>São Bernardo Apart Hospital</h3>
+                        <p><strong>Telefone:</strong> <a href="tel:+5527210222222">(27) 2102-2222</a></p>
+                    </div>
+                </div>
+                <div id="exames" class="page">
+                    <h1>Info Gerais de Exames</h1>
+                    <p class="subtitle">Orientações completas para agendamento e realização de exames</p>
+                    <div class="alert">⚠️ Não marcamos exames eletivos para SAMP. O atendimento ao convênio é somente no PS.</div>
+                </div>
+                <div id="convenios" class="page">
+                    <h1>Convênio e Senhas</h1>
+                    <p class="subtitle">Informações de acesso aos portais dos convênios aceitos</p>
+                    <div class="alert">ℹ️ Deve solicitar autorização à Operadora para a maioria dos convênios.</div>
+                    <div class="card">
+                        <h3>São Bernardo</h3>
+                        <p><strong>Usuário:</strong> A07039651000134</p>
+                    </div>
+                </div>
+                <div id="telefones" class="page">
+                    <h1>Telefones/Ramais Úteis</h1>
+                    <p class="subtitle">Contatos internos e externos para referência rápida</p>
+                    <div class="card">
+                        <h3>Central SB Samp</h3>
+                        <p><a href="tel:+5527400479903">(27) 4004-7903</a></p>
+                    </div>
+                </div>
+                <div id="outras" class="page">
+                    <h1>Outras Informações</h1>
+                    <p class="subtitle">Informações importantes sobre procedimentos e documentação</p>
+                    <div class="card">
+                        <h3>Valores de 2ª Via de Exames</h3>
+                        <p><strong>Eco, Doppler, US, RX:</strong> R$ 10,00</p>
+                        <p><strong>TC, RM:</strong> R$ 15,00</p>
+                    </div>
+                </div>
+                <div id="rotina" class="page">
+                    <h1>Minha Rotina</h1>
+                    <p class="subtitle">Acompanhamento de agendamentos e atividades diárias</p>
+                    <div class="card">
+                        <h3>Informações de Contato</h3>
+                        <p><strong>Telefone:</strong> <a href="tel:+5527210222222">(27) 2102-2222</a></p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
